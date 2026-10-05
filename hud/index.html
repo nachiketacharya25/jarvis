@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b1916">
+<title>NACH</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1916'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23d4a259'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/hud/fonts/fonts.css">
+<link rel="stylesheet" href="/hud/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-fleuron" viewBox="0 0 48 16"><path d="M2 8h12M34 8h12" stroke="currentColor" stroke-width="1" fill="none"/><path d="M24 2c2.5 2.6 2.5 5.4 0 6-2.5-.6-2.5-3.4 0-6Zm0 12c-2.5-2.6-2.5-5.4 0-6 2.5.6 2.5 3.4 0 6ZM18 8c2.6-2.5 5.4-2.5 6 0-.6 2.5-3.4 2.5-6 0Zm12 0c-2.6 2.5-5.4 2.5-6 0 .6-2.5 3.4-2.5 6 0Z" fill="currentColor"/><circle cx="15.5" cy="8" r="1.4" fill="currentColor"/><circle cx="32.5" cy="8" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5.5 19v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-trace" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15 15 5 5M8 10.5h5M10.5 8v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5M9 8h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-jobs" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 24 24"><path d="m19 11.5-7 7a4.6 4.6 0 0 1-6.5-6.5l7.4-7.4a3 3 0 0 1 4.3 4.3l-7.2 7.2a1.5 1.5 0 0 1-2.1-2.1l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plates" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="4" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="13" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="13" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5.5 8h5M8.5 6l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#ask">Skip to the question box</a>
+
+<header class="topbar">
+  <a class="wordmark" href="#/" aria-label="NACH, home">
+    <svg class="fleuron" aria-hidden="true"><use href="#i-fleuron"/></svg>
+    <span>NACH</span>
+  </a>
+  <nav class="views" aria-label="Views">
+    <a href="#/" data-view="talk">Talk</a>
+    <a href="#/trace" data-view="trace">Trace</a>
+    <a href="#/memory" data-view="memory">Memory</a>
+    <a href="#/jobs" data-view="jobs">Jobs</a>
+    <a href="#/settings" data-view="settings">Settings</a>
+  </nav>
+  <p class="link-state" id="link-state" role="status"><span class="dot" aria-hidden="true"></span><span class="label">Connecting</span></p>
+  <button class="plates-toggle icon-btn" id="plates-toggle" aria-controls="plates" aria-expanded="false" type="button">
+    <svg aria-hidden="true"><use href="#i-plates"/></svg><span class="sr">Show system plates</span>
+  </button>
+</header>
+
+<div class="sr" aria-live="polite" id="announce"></div>
+<div class="sr" aria-live="assertive" id="announce-urgent"></div>
+
+<!-- ================================================================ Talk -->
+<div class="view" id="view-talk" data-view="talk">
+  <nav class="shoulder" aria-label="Index of this conversation">
+    <h2 class="small-caps">Index</h2>
+    <ol id="index-list" class="index-list"></ol>
+    <p class="index-empty" id="index-empty">Your requests will be indexed here.</p>
+  </nav>
+
+  <main class="page" id="page">
+    <div class="guide" aria-hidden="true">
+      <span class="guide-word" id="guide-first"></span>
+      <span class="guide-mid"><svg class="fleuron"><use href="#i-fleuron"/></svg></span>
+      <span class="guide-word guide-last" id="guide-last"></span>
+    </div>
+
+    <section class="front-matter" id="front-matter" aria-labelledby="fm-title">
+      <h1 id="fm-title" class="fm-head">NACH<span class="pos">n.</span></h1>
+      <p class="fm-def">Your assistant, running on this Mac. It answers, remembers what matters, and acts on your files, apps, browser and schedule. Anything consequential waits for your word, and everything it does is written down beside the answer.</p>
+      <p class="fm-usage small-caps">Usage</p>
+      <ul class="fm-examples" id="fm-examples">
+        <li><button type="button" class="example">What's in my Downloads folder?</button></li>
+        <li><button type="button" class="example">Remind me in 20 minutes to stretch.</button></li>
+        <li><button type="button" class="example">What do you remember about my projects?</button></li>
+        <li><button type="button" class="example">Run NACH's unit tests and tell me the result.</button></li>
+      </ul>
+    </section>
+
+    <div class="entries" id="entries"></div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <div class="attachments" id="attachments" aria-label="Attachments"></div>
+      <label class="sr" for="ask">Ask NACH</label>
+      <textarea id="ask" name="ask" rows="1" placeholder="Ask NACH, or drop a file here" enterkeyhint="send"></textarea>
+      <div class="composer-row">
+        <button type="button" class="icon-btn" id="attach-btn" title="Attach a file"><svg aria-hidden="true"><use href="#i-attach"/></svg><span class="sr">Attach a file</span></button>
+        <input type="file" id="file-input" multiple hidden>
+        <button type="button" class="voice-btn" id="voice-btn" aria-pressed="false">
+          <span class="orb" aria-hidden="true"><svg><use href="#i-mic"/></svg></span>
+          <span class="voice-label" id="voice-label">Speak</span>
+        </button>
+        <span class="composer-hint" id="composer-hint">Enter to ask · Shift+Enter for a new line</span>
+        <button type="submit" class="btn-primary" id="ask-btn"><span>Ask</span><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+      </div>
+    </form>
+  </main>
+
+  <aside class="plates" id="plates" aria-label="System plates">
+    <button class="icon-btn plates-close" id="plates-close" type="button"><svg aria-hidden="true"><use href="#i-close"/></svg><span class="sr">Close plates</span></button>
+
+    <section class="plate" aria-labelledby="pl-system">
+      <h2 class="plate-title" id="pl-system"><svg class="orn" aria-hidden="true"><use href="#i-fleuron"/></svg><span class="plate-num">Plate I.</span> System</h2>
+      <dl class="readout" id="system-readout"></dl>
+      <div class="hatch-meter" id="ram-meter" role="img" aria-label="Memory in use">
+        <span class="hatch" id="ram-hatch"></span>
+      </div>
+      <p class="plate-foot" id="ram-label"></p>
+    </section>
+
+    <section class="plate" aria-labelledby="pl-work">
+      <h2 class="plate-title" id="pl-work"><svg class="orn" aria-hidden="true"><use href="#i-fleuron"/></svg><span class="plate-num">Plate II.</span> At work</h2>
+      <ol class="work-rows" id="work-rows"></ol>
+      <p class="plate-empty" id="work-empty">Idle. Tool calls, agents and plan steps appear here as they run.</p>
+    </section>
+
+    <section class="plate" aria-labelledby="pl-notices">
+      <h2 class="plate-title" id="pl-notices"><svg class="orn" aria-hidden="true"><use href="#i-fleuron"/></svg><span class="plate-num">Plate III.</span> Notices</h2>
+      <ol class="notice-rows" id="notice-rows"></ol>
+      <p class="plate-empty" id="notices-empty">Nothing yet. Notices NACH held back are listed with the reason.</p>
+    </section>
+
+    <section class="plate" aria-labelledby="pl-jobs">
+      <h2 class="plate-title" id="pl-jobs"><svg class="orn" aria-hidden="true"><use href="#i-fleuron"/></svg><span class="plate-num">Plate IV.</span> Jobs</h2>
+      <ol class="job-rows" id="job-rows"></ol>
+      <p class="plate-empty" id="jobs-empty">No reminders or scheduled work.</p>
+    </section>
+  </aside>
+</div>
+
+<!-- ================================================================ Trace -->
+<div class="view" id="view-trace" data-view="trace" hidden>
+  <nav class="shoulder" aria-label="Requests">
+    <h2 class="small-caps">Requests</h2>
+    <ol id="trace-list" class="index-list trace-list"></ol>
+  </nav>
+  <main class="page" id="trace-page">
+    <header class="view-head">
+      <h1>Trace</h1>
+      <p class="view-sub" id="metrics-line">How NACH arrived at each answer: what it understood, which model it chose, what it remembered, which tools it ran and who allowed them.</p>
+    </header>
+    <article class="trace-detail" id="trace-detail">
+      <p class="muted">Choose a request from the list.</p>
+    </article>
+  </main>
+  <aside class="plates" aria-label="Measures">
+    <section class="plate" aria-labelledby="pl-measures">
+      <h2 class="plate-title" id="pl-measures"><svg class="orn" aria-hidden="true"><use href="#i-fleuron"/></svg><span class="plate-num">Plate I.</span> Measures</h2>
+      <dl class="readout" id="metrics-readout"></dl>
+    </section>
+    <section class="plate" aria-labelledby="pl-audit">
+      <h2 class="plate-title" id="pl-audit"><svg class="orn" aria-hidden="true"><use href="#i-fleuron"/></svg><span class="plate-num">Plate II.</span> Permission log</h2>
+      <ol class="audit-rows" id="audit-rows"></ol>
+    </section>
+  </aside>
+</div>
+
+<!-- ================================================================ Memory -->
+<div class="view" id="view-memory" data-view="memory" hidden>
+  <nav class="shoulder" aria-label="Kinds of memory">
+    <h2 class="small-caps">Kinds</h2>
+    <ol class="index-list" id="kind-list">
+      <li><button type="button" data-kind="" aria-pressed="true">Everything</button></li>
+      <li><button type="button" data-kind="preference">Preferences</button></li>
+      <li><button type="button" data-kind="project">Projects</button></li>
+      <li><button type="button" data-kind="entity">People and things</button></li>
+      <li><button type="button" data-kind="goal">Goals</button></li>
+      <li><button type="button" data-kind="procedural">Routines</button></li>
+      <li><button type="button" data-kind="episodic">Events</button></li>
+      <li><button type="button" data-kind="semantic">Facts and notes</button></li>
+    </ol>
+  </nav>
+  <main class="page">
+    <header class="view-head">
+      <h1>Memory</h1>
+      <form class="search" id="memory-search" role="search">
+        <label class="sr" for="memory-q">Search memory</label>
+        <input id="memory-q" type="search" placeholder="Search what NACH remembers">
+      </form>
+    </header>
+    <div class="glossary" id="memory-list"></div>
+  </main>
+</div>
+
+<!-- ================================================================ Jobs -->
+<div class="view" id="view-jobs" data-view="jobs" hidden>
+  <main class="page page-wide">
+    <header class="view-head">
+      <h1>Jobs</h1>
+      <p class="view-sub">Reminders and background work. Each job may use only the tools you approved when you created it.</p>
+    </header>
+    <table class="almanac" id="jobs-table">
+      <caption class="sr">Scheduled jobs</caption>
+      <thead><tr><th scope="col">Job</th><th scope="col">When</th><th scope="col">Next</th><th scope="col">Last</th><th scope="col">May use</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2 class="section-title">Recent runs</h2>
+    <ol class="runs" id="runs-list"></ol>
+  </main>
+</div>
+
+<!-- ================================================================ Settings -->
+<div class="view" id="view-settings" data-view="settings" hidden>
+  <main class="page page-wide settings">
+    <header class="view-head"><h1>Settings</h1></header>
+    <section aria-labelledby="st-personality" class="settings-block">
+      <h2 class="section-title" id="st-personality">Personality</h2>
+      <p class="view-sub">How NACH talks. These change tone, never facts, safety or permissions.</p>
+      <form id="personality-form" class="sliders"></form>
+    </section>
+    <section aria-labelledby="st-voice" class="settings-block">
+      <h2 class="section-title" id="st-voice">Voice</h2>
+      <fieldset class="choice">
+        <legend class="sr">Listening mode</legend>
+        <label><input type="radio" name="voice-mode" value="conversation" checked> <span><b>Conversation</b> Every utterance is a turn. Interrupt any time.</span></label>
+        <label><input type="radio" name="voice-mode" value="wake"> <span><b>Wake word</b> Only answers when you start with “NACH”.</span></label>
+      </fieldset>
+    </section>
+    <section aria-labelledby="st-pair" class="settings-block">
+      <h2 class="section-title" id="st-pair">Pair your phone</h2>
+      <div class="pair">
+        <figure class="plate pair-plate" id="pair-plate"><span class="muted">Loading…</span></figure>
+        <p class="view-sub">Scan with your phone's camera while it is on the same Wi-Fi. Anyone holding this code can control NACH, so treat it like a key. Voice stays on the Mac: browsers only allow the microphone on localhost or HTTPS.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="Views">
+  <a href="#/" data-view="talk"><svg aria-hidden="true"><use href="#i-talk"/></svg><span>Talk</span></a>
+  <a href="#/trace" data-view="trace"><svg aria-hidden="true"><use href="#i-trace"/></svg><span>Trace</span></a>
+  <a href="#/memory" data-view="memory"><svg aria-hidden="true"><use href="#i-memory"/></svg><span>Memory</span></a>
+  <a href="#/jobs" data-view="jobs"><svg aria-hidden="true"><use href="#i-jobs"/></svg><span>Jobs</span></a>
+  <a href="#/settings" data-view="settings"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+</nav>
+
+<script type="module" src="/hud/app.js"></script>
+</body>
+</html>

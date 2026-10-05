@@ -1,0 +1,324 @@
+# NACH default configuration. Override any key in ~/.nach/config.toml (deep-merged).
+# NACH_HOME env var relocates the data directory (tests use this).
+
+[nach]
+home = "~/.nach"
+history_turns = 12            # working-memory turns kept in the prompt
+
+# ---------------------------------------------------------------- runtimes
+# A runtime is anything that speaks an adapter protocol (nach/models.py ADAPTERS):
+#   "ollama" — native Ollama API (context size, thinking control, resident-model RAM info)
+#   "openai" — any OpenAI-compatible server: LM Studio, mlx_lm.server, llama-server, vLLM, cloud APIs
+# Example second runtime:
+#   [runtimes.lmstudio]
+#   adapter = "openai"
+#   base_url = "http://localhost:1234/v1"
+[runtimes.ollama]
+adapter = "ollama"
+base_url = "http://localhost:11434"
+timeout = 300
+keep_alive = "10m"
+
+# ------------------------------------------------------------------ models
+# Keys are NACH's names; `id` is the runtime's name. Several keys may share one id
+# with different options (e.g. thinking on/off). Code never names a model id.
+#   quality/speed: 0..1 relative priors the router trades off by task complexity
+#   context: the window NACH will use (not necessarily the model's maximum)
+#   ram_gb: resident size, used to skip models that won't fit right now
+#   options: merged into every request body for this model (adapter-specific keys)
+#   max_seconds: wall-clock deadline per call; think_budget: max reasoning-trace chars per call (0 = unlimited)
+
+[models.fast]
+runtime = "ollama"
+id = "qwen3.5:4b"
+caps = ["chat", "tools", "vision"]
+context = 32768
+quality = 0.55
+speed = 0.9
+ram_gb = 4.5
+options = { think = false }
+max_seconds = 60
+
+[models.general]
+runtime = "ollama"
+id = "qwen3.5:9b"
+caps = ["chat", "tools", "vision", "coding"]
+context = 32768
+quality = 0.75
+speed = 0.6
+ram_gb = 8.0
+options = { think = false }
+max_seconds = 90
+
+[models.reasoning]
+runtime = "ollama"
+id = "qwen3.5:9b"
+caps = ["chat", "tools", "vision", "coding", "reasoning"]
+context = 32768
+quality = 0.9
+speed = 0.25
+ram_gb = 8.0
+options = { think = true }
+max_seconds = 150
+think_budget = 12000          # ≈3k tokens of reasoning; past this the call is abandoned for the next candidate
+
+[models.embed]
+runtime = "ollama"
+id = "qwen3-embedding:0.6b"
+caps = ["embedding"]
+context = 2048                  # memories/notes are chunked ≤1500 chars; a bigger window only costs RAM
+quality = 0.7
+speed = 0.95
+ram_gb = 1.0
+
+# ------------------------------------------------------------------ router
+[router]
+quality_weight = 1.0          # pulled up by task complexity
+speed_weight = 0.6            # pulled up by task simplicity
+prefer_bonus = 0.25           # added for models a policy prefers for the task kind
+resident_bonus = 0.04         # added for models already loaded (a swap costs ~3s on 16 GB; keep below real speed gaps)
+min_free_ram_gb = 1.5         # headroom kept when deciding whether a model fits
+unhealthy_cooldown_s = 60     # skip a model this long after it fails
+
+# Optional per-task preferences/requirements. Soft unless `require` is set.
+[router.policy.conversation]
+prefer = ["fast"]
+[router.policy.reasoning]
+prefer = ["reasoning"]
+require = ["reasoning"]
+min_complexity = 0.5          # below this a "reasoning" request is answered without a thinking model
+[router.policy.coding]
+prefer = ["general"]
+require = ["coding"]
+[router.policy.vision]
+prefer = ["general"]
+[router.policy.tool_use]
+prefer = ["general"]
+min_complexity = 0.5          # simple lookups/actions run on the fast model (2x faster prefill and decode)
+
+# ------------------------------------------------------------------ intent
+[intent]
+# heuristic: signals only. model: always ask a model. hybrid: model only when signals are unsure.
+classifier = "hybrid"
+model = "fast"
+confidence_threshold = 0.7
+channel_modes = { voice = "heuristic" }   # voice can't afford an extra model call per turn
+
+# ------------------------------------------------------------- personality
+[personality]
+humor = 80
+sarcasm = 50
+formality = 35
+directness = 95
+verbosity = 15
+proactivity = 85
+
+# ------------------------------------------------------------------ memory
+[memory]
+capture = true                 # extract durable memories after each exchange
+extract_model = "fast"
+recall_k = 6
+min_similarity = 0.5           # calibrated on qwen3-embedding with the query instruction (D9)
+dedupe_similarity = 0.85       # paraphrases ≈0.86, related-but-distinct facts ≈0.63
+max_prompt_privacy = "sensitive"   # never "secret" — secrets are refused at store time
+standing_min_importance = 0.6  # preferences at/above this ride along with every request
+recency_days = 90
+archive_after_days = 180       # unrecalled, low-importance episodic memories archive after this
+
+# ---------------------------------------------------------------- obsidian
+[obsidian]
+enabled = true
+vault = "~/vault-nach"
+max_privacy = "personal"       # sensitive memories stay in the DB, never written to Markdown
+ingest_dirs = ["Knowledge"]    # human-owned notes NACH reads (never edits)
+chunk_chars = 1500
+
+# ------------------------------------------------------------------- tools
+[tools]
+# plugin_dir = "<home>/tools"  # default: tools/ under NACH's home. Drop a .py with @tool functions there.
+top_k = 12                     # past this many tools, only the most relevant are offered per request
+always = ["memory_search", "time_now"]
+web_search = true              # DuckDuckGo HTML endpoint (no API key); set false to disable
+
+# ------------------------------------------------------------- permissions
+# Levels: 0 observe · 1 suggest · 2 safe (auto) · 3 confirm · 4 approved workflow · 5 restricted
+[permissions]
+auto_max = 2                   # interactive channels run levels ≤ this without asking
+noninteractive_auto_max = 1    # event/schedule channels: anything above needs a pre-approved workflow
+allow_level5 = []              # tool names allowed to *ask* for level-5 actions (still confirmed every time)
+# workspace = "<home>/workspace" # default: workspace/ under NACH's home. New files there are level 2 (automatic).
+
+[permissions.overrides]        # tool = level, e.g. web_fetch = 3. Can never unlock level 5.
+
+[permissions.shell]
+trusted_dirs = ["~/Downloads/Projects"]   # build/test commands run without asking here (the workspace is always trusted)
+default_timeout = 60
+max_timeout = 600
+
+[permissions.fs]
+roots = ["~"]                  # reads outside these need confirmation
+# deny = [...]                 # sensitive paths (level 5). Defaults: ~/.ssh, ~/.gnupg, ~/.aws, keychains, .env files,
+                               # private keys, browser cookies, NACH's own database. Setting this replaces the defaults.
+
+# ------------------------------------------------------------------ agents
+# Agents are data: description (what the planner sees), prompt, tool scope (globs), needs (model caps),
+# max_steps (tool rounds) and max_risk (ceiling — permissions still apply underneath).
+[agents.nach]
+description = "NACH itself, handling a direct request with any tool."
+tools = ["*"]
+max_steps = 10                # investigate → act → verify needs room
+max_risk = 5
+max_tokens = 0                 # 0 = uncapped: the user reads this agent's replies directly
+plannable = false             # plans must use scoped agents, never the all-tools one
+
+[agents.research]
+description = "Finds and reads information on the web and in the user's notes and memory; returns findings with sources."
+prompt = "Prefer primary sources. Read pages with web_fetch rather than trusting search snippets. Cite URLs."
+tools = ["web_*", "memory_search", "vault_read_note", "fs_read", "fs_search", "fs_list", "time_now"]
+max_steps = 8
+max_risk = 2
+
+[agents.document]
+description = "Writes and edits documents and notes: summaries, reports, Obsidian notes, files."
+prompt = "Write clean Markdown. Put notes in the vault (vault_write_note) unless a file path was requested."
+tools = ["vault_*", "fs_read", "fs_write", "fs_list", "memory_search", "time_now", "document_read", "image_describe"]
+max_steps = 6
+max_risk = 3
+
+[agents.coding]
+description = "Reads, writes and fixes code in the user's projects."
+prompt = "Read before you edit. Make the smallest correct change. Say which files you changed."
+tools = ["fs_*", "shell_*", "project_*"]
+needs = ["coding"]
+max_steps = 10
+max_risk = 3
+
+[agents.data]
+description = "Analyses data files (CSV, JSON, logs) and reports numbers with how they were derived."
+tools = ["fs_read", "fs_search", "fs_list", "fs_write", "document_read"]
+max_steps = 6
+max_risk = 3
+
+[agents.planning]
+description = "Thinks through options, trade-offs and schedules; produces a structured recommendation. No tools."
+tools = []
+max_steps = 1
+max_risk = 0
+
+[agents.communication]
+description = "Drafts messages and emails for the user to review. Never sends anything itself."
+prompt = "Draft only. Save drafts to the vault's Notes/ folder with a clear title."
+tools = ["vault_write_note", "memory_search", "message_*", "email_*"]
+max_steps = 4
+max_risk = 2
+
+[agents.browser]
+description = "Operates a real web browser: navigate, click, type, fill forms, read pages."
+tools = ["browser_*"]
+max_steps = 12
+max_risk = 3
+
+[agents.computer]
+description = "Operates the Mac: terminal commands, apps, windows, screenshots."
+tools = ["shell_*", "project_*", "app_*", "gui_*", "screen_*", "image_*", "document_*", "camera_*", "system_*"]
+max_steps = 10
+max_risk = 3
+
+# ----------------------------------------------------------------- planner
+[planner]
+models = ["general", "fast"]   # plan generation (JSON); thinking models are too slow here on 16 GB
+check_model = "fast"           # verifies each step against its success criterion
+max_steps = 8
+max_replans = 2
+step_complexity = 0.3          # steps are scoped subtasks → route like simple work (fast model)
+max_seconds = 300              # whole-plan budget; past it NACH stops and reports what got done
+
+# ----------------------------------------------------------------- browser
+[browser]
+headless = false               # a visible Chromium window you can watch
+# profile = "<home>/browser-profile"   # isolated from your own Chrome profile
+max_elements = 150             # interactive elements tagged per snapshot
+viewport = [1280, 900]
+
+# ------------------------------------------------------------------- voice
+[voice]
+mode = "conversation"          # conversation: every utterance is a turn · wake: only utterances starting with "NACH"
+stt = "whisper-server"         # whisper-server (model stays loaded, ~0.6s) | whisper-cli (~1.1s)
+whisper_model = "~/.jarvis/models/ggml-large-v3-turbo.bin"
+whisper_port = 8178
+language = "en"
+piper = "~/.jarvis/venv/bin/piper"
+piper_voice = "~/.jarvis/voices/en_GB-alan-medium.onnx"
+speed = 1.05
+# device = "MacBook Air Microphone"   # default: the built-in mic (not iPhone/Continuity)
+end_phrases = ["goodbye", "good bye", "stop listening", "that's all", "that is all", "bye nach"]
+
+[voice.vad]
+start_db = 12.0                # speech = this many dB above the learned noise floor
+min_db = -48.0                 # …and never quieter than this
+min_speech_ms = 240
+hangover_ms = 700              # silence that ends a turn
+max_utterance_s = 30
+echo_margin_db = 10.0          # extra threshold while NACH is talking (speakers → mic). Headphones help.
+
+# -------------------------------------------------------------- perception
+[perception]
+models = ["general", "fast"]   # vision-capable models, in preference order
+context_frontmost = true       # every request knows which app is in front (lsappinfo, no permissions)
+ttl_s = 120                    # how long a screen observation stays relevant to "this"/"my screen"
+max_px = 1280                  # screenshots are downscaled before analysis
+# deny_apps = [...]            # apps in front = no screen capture at all. Defaults: password managers, Keychain,
+                               # Messages/WhatsApp/Signal/Telegram, banking/broker apps, Wallet.
+
+# ------------------------------------------------------------------ events
+[events]
+watch = ["~/Downloads"]        # new files here become events (opt in: "~/Desktop", "~/vault-nach", project dirs)
+recursive = false
+app_poll_s = 5                 # frontmost-app polling (drives focus detection)
+system = true                  # battery / disk / memory thresholds
+system_poll_s = 300
+[events.thresholds]
+battery_low = 15               # percent, on battery power
+disk_low_gb = 5
+memory_low_pct = 10
+
+# ------------------------------------------------------------- proactivity
+[proactivity]
+# threshold = 0.45             # default derives from personality.proactivity (85 → 0.45): higher proactivity, lower bar
+# budget_per_hour = 6          # default derives from proactivity too
+quiet_hours = [23, 8]          # held for the digest (urgent still comes through)
+dedupe_s = 3600
+banners = true                 # macOS notification banners
+focus_apps = ["zoom.us", "Microsoft Teams", "FaceTime", "Webex", "Keynote"]   # in front → hold non-urgent
+llm_gray_zone = 0.08           # scores this close to the threshold get a fast-model second opinion
+llm_per_hour = 10
+
+[proactivity.weights]          # base relevance per event type (globs allowed)
+"file.added" = 0.35
+"app.switched" = 0.0
+"build.failed" = 0.9
+"deploy.failed" = 0.95
+
+# Handlers: what NACH may do about an event. mode = "offer" proposes (you accept with
+# `nach notifications accept <id>`); mode = "act" runs automatically within `tools` (the pre-approved grant).
+[[proactivity.handlers]]
+name = "downloaded-document"
+on = "file.added"
+match = { ext = ["pdf", "docx", "doc", "rtf", "pages"] }
+mode = "offer"
+request = "Summarise the document at {path} in three short bullet points."
+tools = ["document_read"]
+
+# --------------------------------------------------------------- scheduler
+[scheduler]
+tick_s = 1.0
+catchup_s = 3600               # jobs missed while NACH was off run once if within this window
+timeout_s = 300
+max_retries = 2                # transient failures only
+backoff_s = 30
+
+# ------------------------------------------------------------------ server
+[server]
+host = "0.0.0.0"               # LAN so a paired phone can reach the HUD (token + cookie required). "127.0.0.1" = this Mac only
+port = 7777
+permission_timeout_s = 120     # an unanswered HUD permission prompt is a "no"

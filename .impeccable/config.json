@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "hud/index.html"
+        ],
+        "createdAt": "2026-10-05T14:41:48.238Z",
+        "reason": "Claude + finish reviewer: .fm-examples is an intentional inline list of usage examples in the dictionary front matter, not a bordered container"
+      }
+    ]
+  }
+}

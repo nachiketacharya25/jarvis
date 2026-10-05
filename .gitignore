@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# frontend
+web/node_modules/
+
+# impeccable scratch (regenerated)
+.impeccable/hook.cache.json
+.impeccable/review/
