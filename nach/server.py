@@ -121,16 +121,18 @@ def create_app(core=None, parts: dict | None = None, host_daemon: bool = True) -
     async def index(req: HTTPRequest):
         if not (auth.ok(req.cookies.get(COOKIE))):
             return HTMLResponse(UNPAIRED, status_code=401)
+        if not (HUD / "index.html").exists():
+            return HTMLResponse("NACH's HUD isn't built. Run: pnpm --dir web install && pnpm --dir web build", status_code=503)
         return FileResponse(HUD / "index.html", headers={"Cache-Control": "no-store"})
 
-    app.mount("/hud", StaticFiles(directory=HUD), name="hud")
+    app.mount("/hud", StaticFiles(directory=HUD, check_dir=False), name="hud")
 
     @app.get("/api/pair-qr")
     async def pair_qr(req: HTTPRequest):
         require(req)
         import segno
         url = f"http://{lan_ip()}:{scfg['port']}/pair?t={auth.token}"
-        svg = segno.make(url, error="m").svg_inline(scale=5, dark="#ede6dc", light=None, border=2)
+        svg = segno.make(url, error="m").svg_inline(scale=5, dark="#eaf2f6", light=None, border=2)
         return {"url": url.replace(auth.token, auth.token[:4] + "…"), "svg": svg}
 
     # ---------------------------------------------------------------- state + observability
@@ -139,6 +141,7 @@ def create_app(core=None, parts: dict | None = None, host_daemon: bool = True) -
         require(req)
         from .daemon import alive
         from .models import free_ram_gb
+        from .tools.builtin.macos import accessibility_granted, screen_recording_granted
         m = core.models
         await m.ensure_fresh(15)
         return redact({
@@ -152,6 +155,7 @@ def create_app(core=None, parts: dict | None = None, host_daemon: bool = True) -
             "jobs": [_job(j) for j in parts["scheduler"].list()][:20],
             "notifications": parts["notifier"].recent(15),
             "personality": core.personality.traits, "voice": state["voice"],
+            "mac": {"screen_recording": screen_recording_granted(), "accessibility": accessibility_granted()},
             "clients": len(clients.sockets), "time": time.time()})
 
     @app.get("/api/requests")
@@ -510,7 +514,11 @@ def metrics(db, core) -> dict:
 
 
 UNPAIRED = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>NACH — pair this device</title><style>body{background:#1b1917;color:#ede6dc;font:16px/1.5 ui-sans-serif,system-ui;
-display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}main{max-width:420px}h1{font:500 28px/1.2 ui-serif,Georgia,serif}
-code{color:#d9a35b}</style><main><h1>This device isn't paired with NACH.</h1>
-<p>On your Mac, run <code>nach pair</code> and open the link, or scan the QR code from the HUD's settings.</p></main>"""
+<meta name=color-scheme content=dark><title>NACH: pair this device</title><style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;
+background:radial-gradient(60% 55% at 50% 42%,#0b1c27,#070e14 70%);color:#eaf2f6;font:16px/1.55 ui-sans-serif,system-ui,sans-serif}
+main{max-width:440px;text-align:center}.mark{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;
+border:1px solid rgb(95 205 242/.55);box-shadow:0 0 40px rgb(95 205 242/.25),inset 0 0 24px rgb(95 205 242/.2)}
+h1{font-weight:400;font-size:26px;line-height:1.3;margin:0 0 10px}p{margin:0;color:#a3b3bf}code{color:#c4f0ff}</style>
+<main><div class=mark></div><h1>This device isn't paired with NACH.</h1>
+<p>On your Mac, run <code>nach pair</code> and scan the code, or open the link it prints.</p></main>"""

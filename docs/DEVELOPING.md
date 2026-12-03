@@ -14,6 +14,16 @@ uv run pytest -q -m live      # against the real Ollama models
 .venv/bin/nach secret set NAME   # store a secret in the macOS Keychain (prompted, hidden)
 ```
 
+### The HUD (web/ → hud/)
+```sh
+pnpm --dir web install
+pnpm --dir web dev            # http://127.0.0.1:5173, proxied to an isolated NACH server (NACH_URL, default :7788)
+pnpm --dir web test           # vitest: the turns reducer, markdown safety, Core state mapping, trace spans
+pnpm --dir web build          # typecheck + build into hud/ (served by `nach serve`; commit it)
+```
+Dev-only fixtures: `/?fixture=comp|consent|empty&freeze=12` (+ `&core=idle|thinking|acting|speaking|needs|error|offline`).
+Run a dev NACH server with an isolated home: `NACH_HOME=/tmp/nachdev nach serve --port 7788 --host 127.0.0.1 --no-open`.
+
 State lives in `~/.nach` (override with `NACH_HOME=/some/dir`); logs in `~/.nach/logs/nach.log` (JSON lines).
 
 ## Adding things

@@ -73,7 +73,8 @@ nach/
                   | daemon | jobs | remind | notifications | personality | serve | pair
   ── built in later milestones ──
   evals.py        M8  benchmark tasks, scoring, regressions
-hud/              static ES-module client, no build step (index.html, style.css, app.js, voice-worklet.js, fonts/)
+web/              the HUD's source: React + TypeScript + Vite + Motion, Tailwind v4 tokens (see below)
+hud/              the HUD's built output (pnpm --dir web build), committed so `nach serve` never needs Node
 tests/            unit tests on a stub runtime; `-m live` for the real runtime
 docs/             this file, DECISIONS.md, DEVELOPING.md
 ```
@@ -414,8 +415,30 @@ browser / phone ──HTTP──► /pair?t=… (cookie) ─► /  (hud/index.ht
   - `/api/requests` gives the summary per request (status, latency, model, path, answer).
   - `/api/trace/{rid}` gives the timeline plus `explain()`'s plain-language *why* lines: intent, route reason, memories, agent, permission decisions, tool results, fallbacks and verification.
   - `/api/metrics` gives p50/p95 latency, model fallbacks, tool retries, permission denials, per-model and per-tool timings, and process RSS.
-- **HUD design.** "Lexicon Page" in Editorial dark: each request is a dictionary entry with apparatus, guide words, a shoulder
-  index, and numbered plates for live state. Its tokens and rules are recorded in `DESIGN.md`.
+- **HUD design.** "Living Core" (rebuilt 2026-10-06; the Lexicon HUD is in git history at `32867c1`). NACH's presence is a
+  live WebGL core of hairline light; the conversation happens inside its light. Tokens and rules are recorded in `DESIGN.md`.
+
+### The HUD client (web/ → hud/)
+```
+web/src/lib/      api.ts (REST) · session.ts (socket, polling, actions, restore) · turns.ts (pure reducer: Core events → turns)
+                  store.ts (useSyncExternalStore) · md.tsx (markdown → React nodes, never innerHTML) · voice.ts (mic/TTS + loudness)
+web/src/core/     coreState.ts (state → presence: pure) · renderer.ts + shaders.ts (WebGL2) · LivingCore.tsx · placement.ts
+web/src/views/    Talk (the stage) · Trace · Memory · Jobs · Settings          web/src/components/  Turn, Composer, Chrome, Overlays
+```
+- **A pure client.** Every word of "what NACH is doing" comes from a Core event (`turns.ts` is the only interpretation layer and
+  is unit-tested). Session restore replays `/api/requests` + `/api/trace` through the same reducer.
+- **The Living Core** (`renderer.ts`): two families of hairline meridians on a sphere (converging into plumes and nodes),
+  open filaments and particles, all computed on the GPU from per-line parameters; additive light → quarter-res bloom →
+  hue-preserving tone curve on a charcoal-continuum ground. `coreState.deriveMode()` maps NACH's state to one presence:
+  offline · idle · listening · hearing · thinking · acting · speaking · needs-you · error, each a set of targets
+  (brightness, flow, filament reach, turbulence, amber, pulse…) eased per uniform. Mic and TTS loudness drive the pulse.
+  ~30 fps when calm, paused in background tabs, DPR capped; `prefers-reduced-motion` renders one still frame per state; no
+  WebGL → an SVG fallback that still changes colour with state.
+- **Progressive disclosure.** Each reply has a one-line activity trail (state is line form: solid ok, dashed running, struck
+  failed); clicking it opens plan steps, tool evidence and memory; the trace view holds the rest. Notices and jobs are counts
+  that open sheets; ⌘K is the palette.
+- **Dev.** `pnpm --dir web dev` proxies `/api`, `/ws`, `/pair` to an isolated NACH server on :7788. `?fixture=comp|consent|empty`
+  (+ `&freeze=` and `&core=<mode>`) loads the approved comps' content for captures — dev builds only.
 
 ## Configuration
 `config/default.toml` holds every default with comments. `~/.nach/config.toml` overrides any key by deep merge.

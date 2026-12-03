@@ -220,3 +220,21 @@ independent tasks whose sends ignore a closed socket, and the HUD restores answe
 The user picked "Lexicon Page" from the impeccable decision rounds. Requests are headword entries with apparatus (time, intent, model,
 duration), numbered senses and errata. Live state lives in numbered plates, and amber marks only "now" and the primary action. A finish
 reviewer checked it against the direction contract in two rounds. Its rules are recorded in `DESIGN.md`.
+
+### D38: The HUD is rebuilt as a React app (2026-10-06)
+The user rejected the Lexicon HUD: it read like a document, had no sense of life, and was cramped. The rebuild needed a
+live WebGL presence, streaming state, sheets, a palette and accessible primitives — past what hand-rolled DOM code keeps
+maintainable. React + Vite + Motion (user's choice) with Tailwind v4 tokens; no router, no state library, no markdown library.
+The build is committed (`hud/`) so the Python server never needs Node. JS budget ≤ 200 KB gzipped (158 KB at ship).
+
+### D39: The Living Core: motion is state (2026-10-06)
+One presence, many states, derived purely from Core's events (`coreState.deriveMode`). Idle is quiet, work is energetic,
+"needs you" turns restrained amber, errors flicker briefly and return to calm. The Core is generative geometry, not a video or
+a raster, so it can react to real loudness and tool activity. Reduced motion holds a still frame per state. The design came
+from image concepts the user chose (comp-led build; measured against the approved comp at 75% hero / 77% desktop).
+
+### D40: A denial is one decision, not a rule (2026-10-06)
+Found live while testing the HUD's consent flow: after one denied write, the 4B model refused every later file action in the
+session ("I cannot write outside the workspace"), copying its own earlier refusals from history — the permission prompt never
+appeared again. The tools note now says a denial covers only that request, that outside-the-workspace only means the user is
+asked first, and that earlier replies are not the authority on what NACH can do; its current tools are. M8 adds an eval for it.

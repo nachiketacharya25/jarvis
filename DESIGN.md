@@ -1,270 +1,330 @@
 ---
 name: NACH HUD
-description: The conversation with a local AI, set as a lexicon page in warm dark.
+description: A presence, not a dashboard. A Living Core of hairline light is the stage, and the conversation happens inside its light.
 colors:
-  ground: "#1b1916"
-  ground-2: "#221f1b"
-  ground-3: "#2a2621"
-  ink: "#ece4d6"
-  ink-2: "#c4b8a6"
-  ink-3: "#a3978a"
-  rule: "#3b352e"
-  rule-2: "#544b41"
-  amber: "#d4a259"
-  amber-2: "#e6bb7a"
-  amber-ink: "#1b1916"
-  verm: "#d9694c"
-  emerald: "#6eb48c"
-  sepia: "#b48a62"
+  ground: "#070e14"
+  ground-canvas: "#061520"
+  ground-2: "#0c1720"
+  ground-3: "#12202b"
+  ink: "#eaf2f6"
+  ink-2: "#a3b3bf"
+  ink-3: "#788c9c"
+  rule: "rgb(158 200 222 / 0.14)"
+  rule-2: "rgb(158 200 222 / 0.28)"
+  cyan: "#5fcdf2"
+  ice: "#c4f0ff"
+  signal-live: "#62e2f5"
+  signal-idle: "#8fb7c8"
+  amber: "#f2b45a"
+  amber-hover: "#f6c477"
+  amber-ink: "#1b1306"
+  coral: "#f2896f"
 typography:
+  wordmark:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(0.90625rem, 1.2vw, 1.15625rem)"
+    fontWeight: 400
+    letterSpacing: "0.63em"
+    fontVariation: "'wdth' 87.5"
   display:
-    fontFamily: "Old Standard TT, Iowan Old Style, Palatino Linotype, Palatino, serif"
-    fontSize: "clamp(2.6rem, 6vw, 4.2rem)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "0.02em"
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 2.4vw, 2.375rem)"
+    fontWeight: 400
+    letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Old Standard TT, Iowan Old Style, Palatino Linotype, Palatino, serif"
-    fontSize: "1.7rem"
-    fontWeight: 700
-    lineHeight: 1.2
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 1.628vw, 1.625rem)"
+    fontWeight: 400
+    lineHeight: 1.42
+    letterSpacing: "-0.012em"
   title:
-    fontFamily: "Old Standard TT, Iowan Old Style, Palatino Linotype, Palatino, serif"
-    fontSize: "1.5rem"
-    fontWeight: 700
-    lineHeight: 1.25
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.0625rem, 1.3vw, 1.3125rem)"
+    fontWeight: 500
+    lineHeight: 1.35
   body:
-    fontFamily: "Old Standard TT, Iowan Old Style, Palatino Linotype, Palatino, serif"
-    fontSize: "1.0625rem"
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(0.9375rem, 1.263vw, 1.25rem)"
+    fontWeight: 420
+    lineHeight: 1.4
+  ui:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(0.84375rem, 1.04vw, 1rem)"
     fontWeight: 400
-    lineHeight: 1.62
-    fontFeature: "\"kern\", \"liga\", \"onum\""
-  citation:
-    fontFamily: "Old Standard TT, Iowan Old Style, Palatino Linotype, Palatino, serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.5
   label:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.72rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.16em"
-  data:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.8125rem"
+    fontWeight: 500
+  data:
+    fontFamily: "Red Hat Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontSize: "clamp(0.75rem, 0.9vw, 0.875rem)"
     fontWeight: 400
-    lineHeight: 1.45
-    fontFeature: "\"tnum\""
-  mono:
-    fontFamily: "ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: "0.78rem"
-    fontWeight: 400
-    lineHeight: 1.5
 rounded:
-  control: "1px"
-  inset: "2px"
-  indicator: "50%"
+  xs: "4px"
+  sm: "6px"
+  md: "8px"
+  lg: "12px"
+  composer-phone: "14px"
+  sheet-phone: "16px"
+  pill: "999px"
 spacing:
-  u: "12px"
-  plate: "18px"
-  gap: "48px"
-  measure: "66ch"
+  edge: "clamp(16px, 1.5625vw, 28px)"
+  column: "min(42.2vw, 676px)"
+  topbar: "clamp(48px, 3.39vw, 56px)"
+  strip: "clamp(50px, 3.65vw, 60px)"
+  turn-gap: "clamp(36px, 3.3vw, 52px)"
+  page: "min(1120px, calc(100vw - 48px))"
 components:
   button-primary:
     backgroundColor: "{colors.amber}"
     textColor: "{colors.amber-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.control}"
-    padding: "0.45rem 1.15rem"
-    height: "2.6rem"
+    rounded: "{rounded.sm}"
+    padding: "0 18px"
+    height: "40px"
   button-primary-hover:
-    backgroundColor: "{colors.amber-2}"
-  button-secondary:
-    backgroundColor: "{colors.ground-3}"
+    backgroundColor: "{colors.amber-hover}"
+  button-ghost:
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0.45rem 1.15rem"
-    height: "2.6rem"
-  button-quiet:
+    rounded: "{rounded.sm}"
+    padding: "0 18px"
+    height: "40px"
+  button-text:
     textColor: "{colors.ink-2}"
-    rounded: "{rounded.control}"
-    padding: "0.45rem 0.6rem"
-    height: "2.6rem"
-  plate:
-    backgroundColor: "{colors.ground-2}"
-    padding: "18px 18px 16px"
-  composer-input:
+    padding: "0 10px"
+    height: "40px"
+  button-cyan:
+    textColor: "{colors.ice}"
+    rounded: "{rounded.sm}"
+    padding: "0 18px"
+    height: "40px"
+  consent-block:
     backgroundColor: "{colors.ground-2}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0.8rem 1rem"
-  chip:
-    backgroundColor: "{colors.ground-2}"
+    typography: "{typography.title}"
+    rounded: "{rounded.md}"
+    padding: "20px 22px 18px"
+  composer:
+    textColor: "{colors.ink}"
+    height: "60px"
+    width: "min(62.8vw, 1000px)"
+  instrument-strip:
     textColor: "{colors.ink-2}"
-    padding: "0.25rem 0.25rem 0.25rem 0.6rem"
+    typography: "{typography.data}"
+    height: "{spacing.strip}"
+  top-bar:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.ui}"
+    height: "{spacing.topbar}"
+  sheet:
+    backgroundColor: "{colors.ground-2}"
+    textColor: "{colors.ink}"
+    width: "min(440px, 92vw)"
+  palette:
+    backgroundColor: "{colors.ground-2}"
+    rounded: "{rounded.lg}"
+    width: "min(640px, 92vw)"
+  suggestion:
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.pill}"
+    padding: "8px 14px"
+  field:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "0 14px"
+    height: "44px"
+  tab-bar-active:
+    textColor: "{colors.ice}"
 ---
 
 # Design System: NACH HUD
 
 ## Overview
 
-**Creative North Star: "The Lexicon Page"**
+**Creative North Star: "The Living Core"**
 
-The HUD is a nineteenth-century dictionary page printed in warm dark. Each request is a headword, NACH's reply is the definition, set at a fixed measure, and everything NACH did is the entry's apparatus: numbered senses for plan steps, tool evidence, "See also" for recalled memory, and errata for corrections. Around the entries, a shoulder index lists the session's headwords, a guide-word head rule names the range in view, and engraved plates show the machine's state.
+NACH is a presence, not a dashboard. A WebGL2 sphere of icy-cyan hairline filaments, the Core, is the only light source on a cool blue-black charcoal continuum with faint vertical banding and a soft vignette. The conversation sits inside the Core's dark interior: a single centred reading column, no bubbles, no cards. When nothing is happening the Core is almost dormant. When NACH works it brightens, flows and fans out. When NACH needs a decision, its interior turns amber and the consent block takes the stage.
 
-The page is quiet and ruled, not lit. Ivory serif ink on an unlit-page ground carries the reading. A small spaced sans carries labels and data. Hairline rules and double-ruled frames do the structural work that shadows and fills do elsewhere. Amber is the only accent, and it marks what is happening now and the primary action. Every other colour is a state. The world refuses chat bubbles, the sci-fi dashboard, neon, gradients and decorative motion.
+Everything else is quiet: cool off-white ink, 1px hairlines, and data set in mono only where it is data. State is carried by line form (solid, dashed, struck, doubled), so it reads without relying on hue. The chrome (top bar, composer) is translucent and blurred, so the Core's glow passes through it but its line detail does not. Detail is always one step deep: the activity trail opens the steps, and the steps link to Trace.
+
+The build rejects the chat-bubble column, the card-grid AI dashboard and sci-fi HUD rings.
 
 **Key Characteristics:**
-- Serif reading voice (Old Standard TT) with a spaced-caps sans for labels and data (Schibsted Grotesk), both self-hosted.
-- Structure comes from hairline rules, double rules and offset outlines. There are no shadows and no rounded cards.
-- Amber means "now" or "the primary act". Vermilion, emerald and sepia mean state.
-- A three-column page: shoulder index, entries at 66ch and a column of plates.
-- Motion is a page passing (a short vertical clip-reveal), and it only ever reports state.
+- One light source (the Core) on a charcoal continuum.
+- Icy cyan means live, amber means needs you, coral means failed. Nothing else is coloured.
+- State is line form: solid done, dashed and animated running, struck failed, doubled amber waiting.
+- Hairlines, not boxes, on the stage. The pending consent block is the only bordered container there.
+- Mona Sans for words, Red Hat Mono for data. Sizes are fluid in vw, measured from the comp.
+- Reduced motion still gets one distinct still frame per Core state.
 
 ## Colors
 
-The palette is a warm charcoal page with ivory ink in three strengths, two rule weights, one amber accent and three state inks.
+A cool, nearly monochrome blue-black world. The only colour is the Core's light, plus two signal hues.
 
 ### Primary
-- **Lamp Amber** (amber): the current thing and the primary action. Used for the Ask button, the selected nav item's underline, the live index row and its dot, the running step number, the working line, the streaming caret, focus rings, the text caret and the frame of a pending consent plate. **Lit Amber** (amber-2) is its hover state only. **Amber Ink** (amber-ink) is the text colour on an amber fill.
+- **Core Cyan** (cyan): the live colour. Used for running trail items, the focus ring, the text caret, the composer's focus edge, the active mic, slider ranges and selected rows. In the shader, the Core's filaments are cyan with an ice heart.
+- **Ice** (ice): the brightest ink. Used for links, inline code, the send arrow, the phone's active tab, positive outcomes ("allow", "ok") and the active job state. It is ice rather than white, so the brightest marks still belong to the Core.
 
-### Tertiary (state inks)
-- **Vermilion** (verm): failure, denial, danger and the restricted level. Used for a failed status dot, a failed step's strike-through, an urgent notice title, a dropped connection, the Deny button, a level-5 consent frame and "deny" in the permission log.
-- **Engraver's Emerald** (emerald): something succeeded or is resident. Used for an ok status dot, a model held in memory and "allow" in the permission log.
-- **Sepia** (sepia): something was held back, and load. Used for the hatch strokes of the memory meter and the reason line of a held or batched notice.
+### Secondary
+- **Needs-You Amber** (amber): reserved for "needs you". It appears in the Core's interior in the needs state, on the consent block's edge and primary button, on the status dot, on the doubled waiting rule, on hot notice counts, on urgent-notice dots and on waterfall wait bars. Text on amber is **Amber Ink** (amber-ink).
+
+### Tertiary
+- **Fault Coral** (coral): used only briefly. It marks failed trail items, failed steps and runs, deny records, a missing model in the strip, a level-5 consent edge, and the Core's short error flicker.
 
 ### Neutral
-- **Unlit Page** (ground): the page, the sticky bars and the drawer.
-- **Plate Ground** (ground-2): plate interiors, the composer, the search field, chips and code.
-- **Control Ground** (ground-3): the fill of secondary buttons and disabled primary buttons.
-- **Ivory Ink** (ink): headwords, definitions and values.
-- **Faded Ink** (ink-2): citations, secondary text and plate titles.
-- **Pale Ink** (ink-3): metadata, labels, plate numbers and placeholders. It still meets AA on the ground.
-- **Hairline** (rule): row dividers and the outer line of a double frame.
-- **Strong Hairline** (rule-2): the inner line of a double frame, the double head rule, the composer's top rule and slider tracks.
+- **Charcoal Continuum** (ground, ground-canvas): the page ground. The CSS ground sits behind the canvas, and the shader paints ground-canvas with a vignette from 0.78 to 1.0 plus vertical banding.
+- **Deep Panel** (ground-2): the solid ground of sheets, the palette and the pending consent block.
+- **Raised Panel** (ground-3): reserved tonal step.
+- **Ink, Ink 2, Ink 3** (ink, ink-2, ink-3): primary text, secondary text (user lines, trail, meta) and tertiary text (timings, placeholders, captions).
+- **Hairline, Hairline Strong** (rule, rule-2): 1px dividers. Use rule for structure and rule-2 for separators that must be seen, such as trail ticks, composer edges and ghost borders.
+- **Signal Live, Signal Idle** (signal-live, signal-idle): status-dot fills only.
 
 ### Named Rules
-**The Lamp Rule.** Amber is only for what is happening now or for the one primary action in view. If nothing is running and there is no action, no amber shows except the fleuron in the wordmark.
+**The One Light Rule.** The Core is the only light source. Surfaces never glow by themselves. The one sanctioned glow is the status dot's halo, which encodes live state; its detector exception is recorded in `.impeccable/config.json`.
 
-**The State Ink Rule.** Vermilion, emerald and sepia always encode a state. They are never used for a heading, an ornament or emphasis. If a new state needs a colour, map it to one of these meanings, or use ink weight instead.
+**The Amber Is Attention Rule.** Amber appears only when NACH is waiting on the user. The phone's active tab is ice, not amber. Don't use amber for emphasis, brand or hover.
+
+**The Brief Coral Rule.** Coral marks a failure on the item that failed, and the Core's error state lasts 1.6s. Don't use coral for warnings or emphasis.
 
 ## Typography
 
-**Display Font:** Old Standard TT (with Iowan Old Style, Palatino), at weights 400, 400 italic and 700
-**Body Font:** Old Standard TT
-**Label/Data Font:** Schibsted Grotesk (with system-ui), at weights 400 to 700
-**Mono:** ui-monospace (with SF Mono, Menlo), for tool arguments and code
+**Display Font:** Mona Sans Variable (ui-sans-serif, system-ui)
+**Body Font:** Mona Sans Variable
+**Label/Mono Font:** Red Hat Mono Variable (ui-monospace, SF Mono, Menlo)
 
-**Character:** A high-contrast Didone-era dictionary serif carries everything the user reads. A compact grotesk in spaced capitals carries everything the user scans.
+**Character:** A modern grotesk set at reading weight with slight negative tracking, next to a soft, humanist mono that only ever carries data. The wordmark is the one stretched voice: semi-condensed and widely tracked.
 
 ### Hierarchy
-- **Display** (700, clamp(2.6rem, 6vw, 4.2rem), 1): only for the empty-state front matter "NACH *n.*".
-- **Headline** (700, 1.7rem, 1.2): view titles (Trace, Memory, Jobs, Settings).
-- **Title** (700, 1.5rem, 1.25): entry headwords, which are the user's requests. The trace detail heading uses 1.28rem and the consent question 1.15rem.
-- **Body** (400, 1.0625rem, 1.62, old-style figures): definitions, at a maximum measure of 66ch.
-- **Citation** (italic 400, 1rem, 1.5): guide words, citations, grammar lines, notes and empty-state copy. Italic serif is the system's aside voice.
-- **Label** (Schibsted 600, 0.72rem, 0.16em tracking, uppercase): plate titles, nav links, section titles and the index heading.
-- **Data** (Schibsted 400 to 600, 0.72 to 0.86rem, tabular numerals): readouts, rows, timers, durations and table cells.
+- **Wordmark** (400, semi-condensed width 87.5%, tracking 0.63em, with the same negative right margin): "NACH" in the top bar only.
+- **Display** (400, clamp up to 2.375rem): page headings for Trace, Memory, Jobs and Settings. The empty-state greeting is one step smaller (clamp 1.5–2.125rem).
+- **Headline** (400, 1.628vw, line-height 1.42): NACH's reply. It is the largest running text on Talk.
+- **Title** (500, 1.3vw): the consent question, sheet and settings headings (1.125rem), and the Trace request (400, 1.7vw).
+- **Body** (420, 1.263vw, line-height 1.4): the user's line, which is quieter (ink-2) and smaller than the reply. Page body is 0.9375–1.0625rem.
+- **UI** (1.04vw): the status word, ⌘K hint and nav (weight 460, 0.99vw).
+- **Label** (0.8125rem, 500 when it is a heading): table heads, detail headings and captions. Always sentence case.
+- **Data** (Red Hat Mono, 0.9vw): the activity trail, instrument strip, tool names, timings, paths, consent target, IDs and table timestamps.
 
 ### Named Rules
-**The Two Voices Rule.** Serif is for what is read: requests, replies, reasons and questions. Sans is for what is scanned: labels, values, levels and times. Numbers in data are always tabular.
+**The Mono Is Data Rule.** Red Hat Mono is only for machine facts: tool names, models, timings, paths, sizes and counts. Never use it as decoration, for labels or for headings.
 
-**The Headword Rule.** Headwords are serif and sentence case, written in the user's own words. In the shoulder index they are clamped to two lines, and the live dot sits outside the clamp box rather than in the text.
+**The Measured Scale Rule.** Talk sizes are fluid in vw, derived from the approved comp's cap heights: reply 1.628vw, user line 1.263vw, data 0.9vw. Each is clamped in rem. Keep the ratios when adding text to the stage.
 
 ## Layout
 
-The module is 12px (u). The page gap is 4u (48px), and spacing is set in multiples of u.
+The app shell is a fixed three-row grid: top bar (topbar), stage, instrument strip (strip). The Core's canvas sits behind it, fixed, at z-index 0. On Talk, the shell lets pointer events through to the Core except on its own children.
 
-- **Three columns** (>1280px): shoulder index 13rem, entries minmax(0, 66ch + 4rem) and plates 21rem, centred, with a 48px gap. The shoulder and plates are sticky below the 3.5rem top bar and scroll on their own.
-- **1280px and below:** the columns narrow to 10.5rem, fluid and 18rem, with a 36px gap.
-- **1100px and below:** the shoulder index is hidden, leaving the entries and plates.
-- **960px and below:** one column. The plates become a right-hand drawer (min(24rem, 92vw)) opened from the top bar, the top nav gives way to a five-item bottom tab bar (4.25rem high, with safe-area padding), and the composer sits above the tab bar. On Trace and Memory, the plates flow inline below the page.
-- **520px and below:** the voice label hides to leave only the orb, and the guide words shrink to 0.88rem.
+- **Stage (desktop):** the Core's radius is min(40% of height, 27% of width), centred at 45.9% height, with a slight horizontal stretch on wide screens. The reading column (min(42.2vw, 676px)) is centred inside the shell and vertically centred when short. A reading band (column + 220px) darkens behind the column and masks out at the top and bottom. Once the conversation overflows (`data-dense`), the band deepens to a stronger vertical gradient. The scroller fades in 64px at the top and fades out above the composer.
+- **Composer:** absolutely positioned 24px above the strip on the shell's lower edge, width min(62.8vw, 1000px).
+- **Turn rhythm:** turn-gap between turns. User line, then the reply, 12–24px below, then the trail, 10–16px below.
+- **Ambient placement:** on the other views, the Core retreats to the top-right (centre 90%/14%, dimmed to 0.34, no heart) and pages scroll in a 1120px container with a hairline-ruled page head. Trace and Settings use two-column splits (340px list + detail; 1.25fr / 1fr).
+- **Phone (≤960px):** one column (100vw − 40px). The Core holds a header band under the top bar (radius min(24vw, 100px), mirrored by `--core-band`), and its light fades out below the band. The scroller starts beneath the band. The nav, strip and ⌘K are hidden. A 64px bottom tab bar (plus safe-area inset) replaces them. Sheets become bottom sheets, and consent actions become a 2-column grid with a full-width 48px primary.
 
-The guide-word bar is sticky at the top of the centre column. The composer is pinned to the foot of the column. Secondary views use a single wide page (max 64rem) with a view head ruled below in rule-2.
+There is only this one breakpoint in the build.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from rules and tonal grounds, not shadows: plates sit on ground-2 inside a double frame, and sticky bars cover content with a solid ground. The only box-shadow fades the content scrolling under the composer into the ground (`0 -18px 18px -14px` ground). It is a mask, not elevation.
+Depth is light, not shadow. The Core sits behind everything. Chrome is translucent ground with a backdrop blur (top bar: 50% ground, blur 18px; composer: 50% ground, blur 16px), so depth reads as frosted distance from the light. Text over the light is lifted by a soft dark halo, not a box. Only floating layers that leave the stage (sheets, the palette, the pending consent block) cast a soft, diffuse shadow. There are no hard or offset shadows.
 
-**The Engraved Frame Rule.** To lift something off the page, give it a frame, not a shadow: a 1px rule-2 border plus a 1px rule outline offset 3px.
+### Shadow Vocabulary
+- **Text halo** (`text-shadow: 0 0 1px rgb(2 10 16 / 0.85), 0 0 18px rgb(2 10 16 / 0.75)`): every conversation turn, so text stays legible over the filaments.
+- **Consent lift** (`box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8), 0 0 0 4px rgb(242 180 90 / 0.06)`): the pending consent block only.
+- **Sheet** (`box-shadow: -24px 0 60px -30px rgb(0 0 0 / 0.9)`): side sheets.
+- **Palette** (`box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(0 0 0 / 0.4)`): the ⌘K palette.
+- **Status halo** (`box-shadow: 0 0 10px 2px rgb(98 226 245 / 0.65)`, breathing to `0 0 4px 1px` at 0.3 opacity): the live status dot. Amber variant: `0 0 10px 1px rgb(242 180 90 / 0.6)`, steady.
+
+### Named Rules
+**The Frosted Chrome Rule.** Bars that overlay the Core are translucent with a backdrop blur, so the glow passes but the line detail doesn't. The instrument strip is the exception: it is a solid band (rgb(5 21 31)), because it carries data.
 
 ## Shapes
 
-All shapes are square. Controls have a 1px radius. Inline code, pre blocks and icon buttons have a 2px radius. The slider thumb is a square rotated 45° inside an offset outline. Chips and plates have no radius.
+The form language is the line. 1px hairlines divide everything: page heads, list rows, table rows, the composer's top and bottom edges, the trail's separator ticks and the detail's left rule. Corners are soft and small where an interactive target needs an edge: 6px buttons and chips, 8px icon buttons, fields, consent and code blocks, 12px palette, pill suggestions and filter kinds. On the phone, the composer becomes a 14px-radius bordered capsule and sheets get 16px top corners. Circles are reserved for the Core, the status dot and the slider thumb.
 
-**The Round Means State Rule.** Only state indicators are round: the voice orb and its ring, the link-state dot, the At work status dots and the index's live dot. A circular button, avatar or card is out of the system.
-
-**The Double Rule.** A frame is two lines, with a border and an outline offset 2 to 3px. Plates, framed buttons, the composer, the search field and the voice button all use it. The guide-word head rule is a 3px double border in rule-2. Row dividers stay single 1px hairlines in rule.
+**The Line Form Rule.** State is drawn, not coloured: solid line done, dashed animated line running (6px on, 5px off, 0.9s drift), struck text failed, doubled 1px rule waiting for you. The same grammar applies to trail items, detail steps (12px marks), job state lines (14px) and the waterfall.
 
 ## Components
 
+### The Living Core
+The signature component. It is the voice control and the state display at once.
+- **Render:** WebGL2 filaments with bloom and a hue-preserving tone curve, so the brightest light reads as cyan-white and never blows out. If WebGL is unavailable, an SVG fallback is used on a radial ground (amber when needs, dimmed when offline).
+- **States:** offline, idle, listening, hearing, thinking, acting, speaking, needs, error. Each has its own silhouette through `spread` (0.15 = one crisp ring for thinking … 2.6 = layered rings for speaking) and `ripple` (a standing wave for listening and hearing). Idle is nearly dormant (bright 0.36); offline is desaturated (0.2).
+- **Motion:** per-uniform exponential springs. Attention arrives fast (amber 5/s, coral 9/s) and calm returns slowly (bright 2.2/s, open 1.6/s). Running tool count nudges `open` and `flow` within bounds. Under reduced motion, a fixed still frame per state.
+- **Placement:** stage (desktop Talk), empty (the heart is shown, and it is a click target for voice), header (phone), ambient (other views).
+
+### Top Bar and Status
+- **Style:** a 3-column grid: brand and status, centred nav, ⌘K. Frosted ground with a rule bottom.
+- **Status:** a 9px dot and a status word (UI size, ink-2). The dot is bright and steady; only its halo breathes (1.8s) while live. Idle uses signal-idle with no halo. Needs uses amber with a steady halo. Error uses coral. Offline uses ink-3.
+- **Nav:** #c2ccd4, weight 460. Hover and current go to ink. The current page carries a 1px ink underline that overhangs by 8px.
+
+### Conversation Turn
+- **User line:** body size, ink-2, weight 420, with attachments in ink-3.
+- **Reply:** headline size, ink. Bold is 560. Inline code is unfilled ice mono at 0.82em. Code blocks get a filled box (rgb(3 8 12 / 0.7), rule border, 8px radius) so they stay legible over the light. A failed turn drops the reply to ink-2.
+- **In progress:** a "doing" line in ink-2 with mono elapsed time, and a 2px ice caret blinking on 1s steps.
+- **Motion:** turns rise in (opacity, y 10px, 0.5s ease-out), except when replayed.
+
+### Activity Trail
+- **Style:** one line of data (mono, ink-2), with items separated by 1px rule-2 ticks. Each wrapped line's leading tick is clipped away.
+- **States:** running is cyan with a dashed animated rule; waiting is amber with a doubled rule ("waiting for you"); failed is coral with struck text and the reason in ink-2. Timings are ink-3.
+- **Disclosure:** the whole trail is the button. It expands a detail (left hairline, 16px indent) with steps, tool rows and a link to Trace. The detail height-animates over 0.3s.
+
+### Consent Block
+- **Pending:** the only bordered container on the stage. It has a 1px amber edge at 70%, a deep panel ground at 92%, 8px radius and the consent lift. It contains the title question, a meta line (level, mode, timeout), one mono target line, the reason, and "All arguments" behind a `details` disclosure. The actions are an amber primary ("Allow once"), a ghost button and a text "Deny". A level-5 request uses a coral edge.
+- **Resolved:** collapses to a hairline-topped record (rule-2 top, no box, title 0.9375rem in ink-2).
+- **Motion:** springs in (stiffness 380, damping 30, from y 8 and scale 0.985) and scrolls itself to centre.
+
 ### Buttons
-- **Shape:** square-framed, with a 1px radius, a 1px border and a 1px outline offset 2px. They are at least 2.6rem tall. Labels are Schibsted 600 at 0.82rem with 0.06em tracking, in sentence case.
-- **Primary (Ask, Allow once):** an amber fill with amber-ink text and an amber border and outline. On hover it turns amber-2, and it moves 1px down when active. When disabled it uses the ground-3 fill, ink-3 text and rule frames. There is one per context.
-- **Secondary:** a ground-3 fill with ink text, a rule-2 border and a rule outline. On hover the border turns ink-3.
-- **Quiet:** no fill and no frame at rest, with ink-2 text. On hover a single rule hairline appears. **Danger** is quiet with vermilion text (Deny).
-- **Icon button:** 2.5rem square with a 2px radius. It shows a hairline on hover and contains an inline SVG icon at 1.25rem.
+- **Shape:** 6px radius, 40px minimum height, 0.9375rem at 500. Press nudges 1px down.
+- **Primary:** amber on amber-ink. Only for "needs you" decisions.
+- **Cyan:** ice text on 12% cyan with a 35% cyan border. The positive action outside consent (Save, Do it).
+- **Ghost:** rule-2 border with ink text. Hover lifts the border to 50% and adds a 5% wash.
+- **Text:** ink-2, which goes to ink on hover. **Danger** turns ghost or text coral and arms on the first press ("Cancel for good").
 
-### Chips
-- **Style:** attachment chips with a ground-2 fill, a rule-2 border, no radius and Schibsted at 0.8125rem. The remove control is an inline icon.
-- **State:** while uploading, a chip shows ink-3 italic text.
+### Composer
+- **Desktop:** sits between two rule-2 hairlines with no side edges, on frosted ground. It holds an attach button (with a hairline right divider), a textarea (1.1vw, cyan caret, ink-3 placeholder "Ask NACH, or drop a file"), the mic and send. Focus turns the edges cyan at 45%. A drag over it gives a cyan edge with a 6% wash. The mic is cyan when pressed and ice while speaking. A voice note floats above it in ice with a dark halo.
+- **Phone:** a bordered 14px capsule on near-solid ground (94%). Attach and mic move to the right.
+- **Attachment chips:** 6px, rule-2 border. Uploading chips use a dashed border, following the line-form rule.
 
-### Plates (signature)
-- **Frame:** a ground-2 fill, a 1px rule-2 border and a 1px rule outline offset 3px. The padding is 18px 18px 16px, with a 4px margin so the outline clears its neighbours, and 3u between plates.
-- **Title:** centred. A small fleuron in ink-3 is followed by the plate number in italic serif ("Plate I."), then the title in spaced sans caps in ink-2. Numbering restarts per view.
-- **Content:** readouts (a dt/dd grid with right-aligned values), hairline-divided rows and an italic serif empty line that says what will appear there.
+### Instrument Strip
+- **Style:** a solid band (rgb(5 21 31)) with a rule top. One line of mono data in #a2b1bc, with 1px rule-2 separators, holding the models, the memory meter, background, notices and jobs.
+- **Meter:** a 3px track at 16% with an ink fill that eases over 0.8s.
+- **Counts:** Notices and Jobs are buttons that open sheets. A hot count turns amber. A missing model turns coral.
 
-### Consent plate
-- A plate set inside the entry it belongs to, framed in amber while pending and in vermilion at level 5. It falls back to rule-2 once resolved.
-- The heading is the question in product words, in serif 700 at 1.15rem: "Allow NACH to move something to the Trash?" or "Run this plan?". Directly below it, a plain sans data line reads "Level 3, confirm · denies in 119 s", with a live tabular countdown. Then come the italic reason, the mono arguments (max 9rem tall, scrolling) and the actions: Allow once (primary), Allow for this session (secondary, level 3 tools only) and Deny (danger).
-- Once answered, the actions and arguments are removed and the level line states the outcome.
+### Sheets and Palette
+- **Sheet:** the deep panel at the right edge (440px) with a rule-2 left border. The head has a 1.125rem/500 title. Rows are hairline-divided (notices, jobs, readouts with mono values). It slides 28px in over 0.34s and out over 0.2s. On the phone it becomes a bottom sheet (82vh max, 16px top corners, 40px slide up).
+- **Palette:** ⌘K, centred at 14vh, 640px, 12px radius. The input is 1.0625rem over a rule. Items are 8px rows, and the selected item gets a 10% cyan wash with a cyan icon. Hints are mono. It fades and scales in over 0.24s.
+- **Overlay:** rgb(2 6 9 / 0.55), fading. Everything is driven by Radix `data-state`, and it leaves faster than it arrives.
 
-### Inputs / Fields
-- **Style:** a ground-2 fill with a 1px rule-2 border and a 1px rule outline offset 3px, a 1px radius, serif text and an italic ink-3 placeholder. The caret is amber.
-- **Focus:** the outline turns amber. While a file is dragged over it, the outline becomes a dashed amber line.
-- **Range sliders:** a 1px rule-2 track and a diamond thumb with an amber frame.
+### Page Views (Trace, Memory, Jobs, Settings)
+- **Trace:** a request list (selected row: cyan left rule and 7% cyan wash), the request title, mono meta, a numbered "why" list with mono counters, and a waterfall (a hairline track with bars: cyan for tools, ice for models, dashed amber for waits, coral for failures). Measures sit under hairline tops, events go in a ruled table, and the audit log uses ice for allow and coral for deny.
+- **Memory:** a field (44px, 8px, rule-2, cyan focus), pill filter kinds (pressed: cyan 55% border and 8% wash), and hairline-ruled memories with mono meta and ice kind.
+- **Jobs:** a ruled table with state lines (solid active in ice, dashed paused, ink-3 for done or cancelled). On the phone, rows become 2-column stacks.
+- **Settings:** trait sliders (2px track, cyan range, 16px ice thumb with a cyan ring), radio cards (8px, cyan when checked), a pairing QR block and a hairline permission list.
 
-### Navigation
-- **Top bar:** sticky, 3.5rem tall (3.25rem on phones), on the ground with a rule hairline below. On the left is the wordmark "NACH" in serif 700 with 0.32em tracking and an amber fleuron. The view links are label-style in ink-3. The current view is ink with a 1px amber underline. The link state sits at the far right as a dot and a sans word.
-- **Bottom tab bar (960px and below):** five equal cells, each with a 1.4rem icon above a 0.7rem caps label. The current tab is amber.
-- **Shoulder index:** serif headwords at 0.9rem in ink-2, each clamped to two lines and divided by hairlines. The current entry is amber, with an amber divider below it.
+### Empty State
+The Core alone, with its heart shown, as a 220px circular voice target. Below it are a centred greeting (1.5–2.125rem, 400, balanced), an ink-2 line, and pill suggestions (rule-2 border, translucent ground; hover gives a cyan edge and wash). One thing owns the viewport.
 
-### Guide words
-A sticky three-part head rule: the first headword in view in italic serif on the left, a fleuron in the centre and the last headword in view on the right. Both words are truncated with an ellipsis. Below them is a 3px double rule in rule-2. The words are recomputed as the user scrolls.
+### Tab Bar (phone)
+Five equal tabs, each a 22px line icon over a 0.75rem label, 64px tall plus safe area. The bar has a near-solid ground (96%) and a rule top. Tabs are ink-2; the active tab is **ice**.
 
-### Entry apparatus
-Below the definition, set in small serif and sans:
-- the working line (amber sans, with the elapsed time in tabular ink-3);
-- numbered senses for plan steps (the running number is amber, and a failure is struck through in vermilion);
-- tool rows (an inline SVG mark, the tool in sans, the level, italic evidence, mono arguments, and the duration drawn as a 2px rule-2 bar whose length is the time);
-- a "See also" line;
-- an errata line with a caps label.
-New rows set in with a 0.42s clip-reveal from the top.
-
-### Hatch meter
-A data visualisation, not a texture. A 1.6rem framed strip is filled with 135° sepia hairlines, and the gap between lines encodes free RAM, so denser engraving means less room. A caption beneath it always states the numbers in words.
-
-### Voice button
-A framed control containing a 2rem round orb. The orb's ring shows the voice state: listening is an amber ring breathing at 2.4s, hearing is an amber fill, thinking is an amber arc spinning at 1.1s, and speaking is an ivory ring breathing at 1.2s. The button never shows a waveform or glow.
+### Icons
+One authored line set: a 24px grid, 1.5px stroke and round joins, as inline SVG. They are 20–22px in chrome and 16–18px in rows.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** frame new controls and containers with a border plus an offset outline (1px, offset 2 to 3px) and a 1px radius.
-- **Do** number a new plate "Plate N." in italic serif, follow it with a spaced sans caps title, and give it an italic empty line that says what will appear there.
-- **Do** write headings as questions or statements in product words, with any level, count or timer on a plain sans line beneath.
-- **Do** set the user's words and NACH's words in serif, and labels and numbers in Schibsted with tabular figures.
-- **Do** draw quantities as length or density (duration bars, the hatch meter) and state the number in words next to them.
-- **Do** keep every animation tied to a state change (setting, listening, thinking, speaking, streaming), and let `prefers-reduced-motion` reduce it to an instant change.
-- **Do** keep touch targets at least 2.6rem (and 4.25rem in the tab bar), with a visible 2px amber focus outline.
+- **Do** let the Core be the only light. Signal state through Core params (`spread`, `ripple`, `amber`, `coral`) before adding UI.
+- **Do** draw state as line form: solid for done, dashed and animated for running, struck for failed, a doubled amber rule for waiting.
+- **Do** set every tool name, model, timing, path and count in Red Hat Mono at the data size. Set everything else in Mona Sans.
+- **Do** keep stage text on the text halo, and let the reading band deepen under `data-dense` rather than adding panels.
+- **Do** keep detail one step deep: trail, then detail, then Trace; one consent target line, then "All arguments".
+- **Do** use frosted translucent ground (blur 16–18px) for chrome over the Core, and a solid band for the data strip.
+- **Do** give every new Core state its own silhouette, so the still frame under reduced motion is distinct.
+- **Do** honour `prefers-reduced-motion`: animations drop to 0.01ms, the caret stops, and the Core freezes on its still frame.
 
 ### Don't:
-- **Don't** use amber for decoration, headings or secondary actions. It is for "now" and the one primary action.
-- **Don't** use vermilion, emerald or sepia except to encode a state.
-- **Don't** add shadows, glows, gradients, blur or rounded cards. Depth is a rule, not a shadow.
-- **Don't** make a control round. Only state indicators are round.
-- **Don't** put a caps kicker or eyebrow above a heading. Caps labels are titles in their own right (plate titles, section titles), not tags above other headings.
-- **Don't** use fades or decorative motion. Entries set in with a vertical clip-reveal, and indicators move only while their state is live.
-- **Don't** use glyph or emoji icons. Icons are inline SVG symbols drawn with a hairline stroke (mostly 1.5px).
+- **Don't** use amber for anything except "needs you". The phone's active tab is ice.
+- **Don't** box content on the stage. Use hairlines. The pending consent block and code blocks are the only filled or bordered containers in the conversation.
+- **Don't** fill inline code. It is ice mono on the ground.
+- **Don't** use mono for labels, headings or decoration.
+- **Don't** add chat bubbles, card grids or HUD rings and reticles.
+- **Don't** make the status dot itself pulse. Only its halo breathes.
+- **Don't** add hard or offset shadows. Depth is light, blur and soft diffuse lift.
+- **Don't** leave coral on screen after an error has passed. It marks the failed item only.

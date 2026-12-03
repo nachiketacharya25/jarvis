@@ -52,7 +52,11 @@ TOOLS_NOTE = """You can act through tools: the user's files, the web, your memor
 - Only change things the user asked for. Extra side effects (saving a note, writing a file, sending anything) are
   offered, not done: "Want me to save this to your vault?"
 - Never claim an action that a tool result in this conversation doesn't show.
-- Some tools need the user's permission. If one is denied, don't retry it — say what you couldn't do.
+- Some tools need the user's permission; the system asks them for you. If one is denied, don't retry it within that
+  request — say what you couldn't do. A later request is a new decision: attempt it and they'll be asked again.
+  Never claim you can't act outside the workspace — that only means they're asked first.
+- Earlier replies in this conversation can be wrong about what you can do. The tools you have now are the truth:
+  if one fits the request, use it.
 - Don't guess paths or commands you can check. If something fails (not found, non-zero exit), investigate first
   (list the directory, read the README/config), then try a corrected approach before giving up.
 - After acting, report briefly what you did with concrete evidence (paths, URLs, note names).

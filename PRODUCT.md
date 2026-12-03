@@ -7,8 +7,9 @@
 web
 
 ## Stack
-Static HTML/CSS/vanilla ES modules with no build step, served by NACH's local FastAPI server (`nach/server.py`, `hud/`). The frontend is
-a pure client of NACH Core over REST + WebSocket and contains no intelligence. This was confirmed in the M7 plan.
+React + TypeScript + Vite + Motion, with Tailwind v4 tokens. The source is in `web/` and `pnpm --dir web build` writes the static app into `hud/`,
+which NACH's local FastAPI server serves (`nach/server.py`). The build output is committed, so the server never needs Node. The frontend is
+a pure client of NACH Core over REST + WebSocket and contains no intelligence. The user chose this stack for the Living Core rebuild (2026-10-06).
 
 ## Users
 One person: the owner of the Mac NACH runs on. He's a developer who builds his own projects (fintech, side projects) and uses NACH as his
@@ -50,8 +51,8 @@ guarantees become visible: tool evidence, permission prompts, plan progress and 
 - **Name:** NACH, written in uppercase.
 - **Personality:** witty, direct, concise, honest, calm and context-sensitive. No fake enthusiasm, and no jokes in serious moments.
 - **Inspirations:** JARVIS (competence), FRIDAY (speed) and TARS (honesty, deadpan).
-- No logo, wordmark, colours or fonts exist yet. The identity is part of this work.
-- **Visual direction pinned by the user:** "Editorial dark" (warm charcoal, generous typography, serif plus sans pairing, muted amber accents). Also: no neon, random gradients, holographic clutter or generic AI-dashboard look, not a ChatGPT clone, and animation only to communicate state.
+- The wordmark is NACH in widely tracked expanded capitals. Colours and fonts are recorded in DESIGN.md.
+- **Visual direction pinned by the user (2026-10-06):** "Living Core". NACH's presence is a living core of hairline light, with the conversation happening inside its light. Quiet when idle, alive when working, amber only when it needs the user. It replaced the earlier "Editorial dark" Lexicon HUD, which the user rejected as feeling like a document, lifeless and cramped. Still ruled out: excessive neon, random gradients, fake holographic clutter, the generic AI-dashboard look, a ChatGPT clone, and animation that doesn't communicate state.
 
 ## Evidence on Hand
 Real system data is available through the API: trace events, audit rows, plans, jobs, notifications, memories and tool listings, from `~/.nach/nach.db`.

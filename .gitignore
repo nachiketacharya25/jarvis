@@ -10,3 +10,10 @@ web/node_modules/
 # impeccable scratch (regenerated)
 .impeccable/hook.cache.json
 .impeccable/review/
+.env
+.env.*
+!.env.example
+node_modules/
+.claude/
+.next/
+.impeccable/
